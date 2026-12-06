@@ -231,11 +231,11 @@ html[dir="rtl"] .ads-item { direction: rtl; }
     box-shadow: var(--shadow-primary);
 }
 .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(184, 50, 60, 0.22); }
-.btn-outline { border-color: var(--accent-gold); color: var(--primary); background: transparent; }
+.btn-outline { border-color: var(--accent-gold); color: #111; background: transparent; }
 .btn-outline:hover {
     background: linear-gradient(135deg, #FBF3E2, #F4E6C8);   /* بيج شمبانيا فاتح */
     border-color: var(--accent-gold);
-    color: #5A3E2B;
+    color: #111;
     transform: translateY(-3px);
     box-shadow: 0 12px 30px rgba(150, 115, 50, 0.18);
 }
