@@ -1027,3 +1027,8 @@ html[dir="rtl"] .cart-drawer:not(.open) { transform: translateX(-105%); }
 
 /* شيل الدايرة المنقطة اللي ورا الصورة */
 .hero-ring { display: none !important; }
+
+/* ===== زرار العروض ===== */
+.filter-btn.filter-offers i { color: var(--accent-gold); margin-inline-end: 4px; }
+.filter-btn.filter-offers:hover i,
+.filter-btn.filter-offers.active i { color: inherit; }
