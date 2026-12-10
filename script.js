@@ -57,6 +57,8 @@ const I18N = {
   "fAll": "جميع المنتجات",
   "fDried": "فواكه مجففة",
   "fPowder": "بودر طبيعي",
+  "fOffers": "العروض",
+  "noOffers": "مفيش عروض متاحة دلوقتي، تابعنا قريب 🤍",
   "eyStory": "قصتنا",
   "aboutTitle": "طبيعة صافية بلمسة فاخرة",
   "aboutP": "في ORGANIC Smile بنؤمن إن الأكل الصحي مش لازم يكون عادي. بنختار فواكهنا المجففة والبودر الطبيعي بعناية، علشان توصلك بأحسن طعم وأعلى جودة، من غير أي إضافات صناعية.",
@@ -181,6 +183,8 @@ const I18N = {
   "fAll": "All Products",
   "fDried": "Dried Fruits",
   "fPowder": "Natural Powders",
+  "fOffers": "Offers",
+  "noOffers": "No offers available right now, stay tuned 🤍",
   "eyStory": "Our Story",
   "aboutTitle": "Pure Nature with a Premium Touch",
   "aboutP": "At ORGANIC Smile we believe healthy food shouldn't be ordinary. We carefully select our dried fruits and natural powders to bring you the best taste and highest quality, with no artificial additives.",
@@ -347,6 +351,11 @@ function normalizeCategory(c) {
     if (["dried", "dried fruits", "dried fruit", "فواكه مجففة", "فواكه مجففه"].includes(v)) return "dried";
     if (["powder", "powders", "natural powder", "natural powders", "بودر طبيعي", "بودر"].includes(v)) return "powder";
     return "other";
+}
+
+/* المنتج ليه عرض لو أي حجم فيه سعر قبل الخصم أعلى من السعر الحالي */
+function hasOffer(product) {
+    return normalizeSizes(product).some((s) => discountPct(s) > 0);
 }
 
 function categoryLabel(c) {
@@ -921,7 +930,8 @@ function renderProducts() {
     container.innerHTML = "";
 
     const list = allProducts.filter((p) => {
-        const okCat = activeFilter === "all" || normalizeCategory(p.category) === activeFilter;
+        const okCat = activeFilter === "all"
+            || (activeFilter === "offers" ? hasOffer(p) : normalizeCategory(p.category) === activeFilter);
         const names = (String(p.name || "") + " " + String(p.name_en || "")).toLowerCase();
         return okCat && (!searchTerm || names.includes(searchTerm));
     });
@@ -929,7 +939,7 @@ function renderProducts() {
     if (list.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
-        empty.textContent = allProducts.length === 0 ? t("noProducts") : t("noMatch");
+        empty.textContent = allProducts.length === 0 ? t("noProducts") : (activeFilter === "offers" && !searchTerm ? t("noOffers") : t("noMatch"));
         container.appendChild(empty);
         return;
     }
